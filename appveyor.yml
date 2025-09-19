@@ -15,5 +15,6 @@ build_script:
   - pyinstaller --onefile --name excel_to_dbf excel_to_dbf.py
 
 artifacts:
-  - path: dist\p_uniq.exe
+  - path: dist\excel_to_dbf.exe
     name: exe_files
+
