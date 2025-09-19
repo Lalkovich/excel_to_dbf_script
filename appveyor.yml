@@ -1,9 +1,16 @@
 image: Visual Studio 2022
 
-build_script:
-  - cmd: pip install pyinstaller pandas openpyxl dbf simpledbf
-  - cmd: pyinstaller --onefile excel_to_dbf.py
+environment:
+  matrix:
+    - PYTHON: "C:\\Python310-x64"
+
+init:
+  - set PATH=%PYTHON%;%PYTHON%\\Scripts;%PATH%
+
+install:
+  - python -m pip install --upgrade pip
+  - pip install pyinstaller pandas openpyxl dbf simpledbf
 
 artifacts:
-  - path: dist\*.exe
+  - path: dist\p_uniq.exe
     name: exe_files
