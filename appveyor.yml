@@ -1,0 +1,9 @@
+image: Visual Studio 2022
+
+build_script:
+  - cmd: pip install pyinstaller pandas openpyxl dbf simpledbf
+  - cmd: pyinstaller --onefile excel_to_dbf.py
+
+artifacts:
+  - path: dist\*.exe
+    name: exe_files
