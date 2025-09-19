@@ -11,6 +11,9 @@ install:
   - python -m pip install --upgrade pip
   - pip install pyinstaller pandas openpyxl dbf simpledbf
 
+build_script:
+  - pyinstaller --onefile --name excel_to_dbf excel_to_dbf.py
+
 artifacts:
   - path: dist\p_uniq.exe
     name: exe_files
